@@ -424,6 +424,9 @@ main { position: relative; }
   --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .18);
   --accent: #ecebe6; --accent-2: #b9b6ae; --accent-ink: #121211;
 }
+/* демки свёрстаны под обычные кнопки браузера: возвращаем центрирование, которое снял общий сброс button.
+   :where() держит вес как у сброса, поэтому любые правила из demos.css всё равно сильнее */
+:where(.modal__demo) button { text-align: center; }
 @media (max-width: 600px) {
   .modal { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; }
   .modal__inner { max-height: 100dvh; height: 100%; }
