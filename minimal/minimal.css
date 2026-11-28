@@ -162,6 +162,12 @@ main { position: relative; }
 .ambient i:nth-child(2) { width: 44vmax; height: 44vmax; left: -14vmax; bottom: -16vmax; background: var(--blob-b); animation: drift-b 46s ease-in-out infinite alternate; }
 @keyframes drift-a { to { transform: translate(-22vmax, 16vmax) scale(1.15); } }
 @keyframes drift-b { to { transform: translate(20vmax, -18vmax) scale(.9); } }
+/* телефоны и планшеты: blur(70px) на огромных пятнах дорогой, рисуем мягкий градиент и не двигаем */
+@media (max-width: 899px), not ((hover: hover) and (pointer: fine)) {
+  .ambient i { filter: none; will-change: auto; animation: none; }
+  .ambient i:nth-child(1) { background: radial-gradient(closest-side, var(--blob-a), transparent); }
+  .ambient i:nth-child(2) { background: radial-gradient(closest-side, var(--blob-b), transparent); }
+}
 
 /* ---------- Рифлёное стекло (canvas под текстом первого экрана) ---------- */
 .hero__gl {
@@ -395,7 +401,11 @@ main { position: relative; }
 .modal__title { margin-top: 6px; font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.05; letter-spacing: -.015em; }
 .modal__close { flex: none; min-height: 44px; padding: 0 2px; font-size: 14px; color: var(--ink-2); transition: color .2s; }
 .modal__close:hover { color: var(--ink); }
-.modal__grid { display: grid; overflow: auto; overscroll-behavior: contain; }
+.modal__grid { display: grid; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+/* одна колонка: строки по содержимому, иначе высокая демка (CRM) сжимается до min-height и наезжает на текст */
+@media (max-width: 899px) {
+  .modal__grid { grid-auto-rows: max-content; flex: 1; min-height: 0; }
+}
 @media (min-width: 900px) {
   .modal__grid { grid-template-columns: 320px 1fr; overflow: hidden; min-height: 0; flex: 1; }
   .modal__info, .modal__demo { overflow: auto; }
@@ -418,6 +428,8 @@ main { position: relative; }
   .modal { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; }
   .modal__inner { max-height: 100dvh; height: 100%; }
   .modal__demo { padding: 12px; order: -1; }
+  /* окно на весь экран, фон под ним не виден: размытие только тратит ресурсы */
+  .modal::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 body.modal-open { overflow: hidden; }
 

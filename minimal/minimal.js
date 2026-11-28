@@ -43,8 +43,11 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 
 /* ---------- Панель рифлёного стекла на первом экране ---------- */
 // Тяжёлый модуль с Three.js грузим отдельно, когда заголовок уже появился.
+// На телефонах и планшетах не грузим: это ~700 КБ Three.js и постоянный WebGL-цикл, телефон греется и тормозит.
 const hero = $(".hero");
-if (hero && !reduceMotion) {
+const saveData = navigator.connection?.saveData === true;
+const liteDevice = !canHover || window.innerWidth < 768 || saveData;
+if (hero && !reduceMotion && !liteDevice) {
   const fontsReady = document.fonts?.ready || Promise.resolve();
   Promise.all([fontsReady, new Promise((r) => setTimeout(r, 1400))])
     .then(() => import("./glass.js?v=6"))
